@@ -1,0 +1,54 @@
+SKY-CAE - standalone copy / eigenständige Kopie
+================================================
+
+ENGLISH
+-------
+Nothing to install. Python, the mesher (gmsh), the solvers (CalculiX, SU2) and MPI are all inside this folder.
+
+1. Put the folder "SKY-CAE" somewhere you may write to, with a short path, for example  C:\SKY-CAE-App
+   (not under "Program Files"; results are written to the "runs" folder next to the program).
+2. Start  SKY-CAE.exe  (double-click). The first start takes about 20 seconds.
+   Optional: run "Create desktop shortcut.cmd" once.
+3. If Windows shows "Windows protected your PC": More info > Run anyway. The program is an internal tool
+   without a code signature. Tip: before unpacking the zip, right-click it > Properties > tick "Unblock".
+4. At the first flow (CFD) solve the Windows firewall may ask about "mpiexec" or "smpd". The solver only
+   talks to itself on this PC; you can cancel that dialog.
+
+Needs: Windows 10 or 11, 64 bit. 16 GB of memory or more is recommended (a flow mesh needs about 1.5 GB
+per million cells; the program tells you before it meshes). A normal graphics card or on-board graphics.
+
+Manual: "Manual (README).md" in this folder, and Help > Tooltips inside the program.
+New to flow (CFD) studies: Help > Flow guide (key F1) explains speed and compressibility, inviscid or with
+friction, y+, wall functions and how to read a result, in plain words.
+Language (English / German): View > Language, then restart.
+To update: delete this folder and unpack the new one. Keep your "runs" folder if you want the old results.
+
+
+DEUTSCH
+-------
+Nichts zu installieren. Python, der Vernetzer (gmsh), die Löser (CalculiX, SU2) und MPI liegen in diesem Ordner.
+
+1. Den Ordner "SKY-CAE" an einen Ort mit Schreibrechten und kurzem Pfad legen, zum Beispiel  C:\SKY-CAE-App
+   (nicht unter "Programme"; Ergebnisse landen im Ordner "runs" neben dem Programm).
+2. SKY-CAE.exe  starten (Doppelklick). Der erste Start dauert etwa 20 Sekunden.
+   Optional: einmal "Create desktop shortcut.cmd" ausführen.
+3. Meldet Windows "Der Computer wurde durch Windows geschützt": Weitere Informationen > Trotzdem ausführen.
+   Das Programm ist ein internes Werkzeug ohne Signatur. Tipp: vor dem Entpacken Rechtsklick auf die zip-Datei >
+   Eigenschaften > "Zulassen" anhaken.
+4. Bei der ersten Strömungsrechnung (CFD) fragt die Windows-Firewall eventuell nach "mpiexec" oder "smpd".
+   Der Löser spricht nur mit sich selbst auf diesem PC; der Dialog kann abgebrochen werden.
+
+Voraussetzungen: Windows 10 oder 11, 64 Bit. 16 GB Arbeitsspeicher oder mehr empfohlen (ein Strömungsnetz braucht
+etwa 1,5 GB je Million Zellen; das Programm meldet es vor dem Vernetzen). Normale Grafikkarte oder Onboard-Grafik.
+
+Handbuch: "Manual (README).md" in diesem Ordner und Hilfe > Tooltips im Programm.
+Neu bei Strömungsstudien (CFD): Hilfe > Strömungs-Leitfaden (Taste F1) erklärt Geschwindigkeit und
+Kompressibilität, reibungsfrei oder mit Reibung, y+, Wandfunktionen und das Lesen der Ergebnisse (auf Englisch).
+Sprache (Deutsch / Englisch): View > Language, danach neu starten.
+Aktualisieren: diesen Ordner löschen und den neuen entpacken. Den Ordner "runs" behalten, wenn die alten
+Ergebnisse bleiben sollen.
+
+
+Third-party software inside: gmsh (GPL), CalculiX 2.23 (GPL), SU2 8.5.0 (LGPL), Microsoft MPI 10.1 (licence texts
+in _internal\solver\su2\MS-MPI-License), Python, Qt/PySide6 (LGPL), VTK, pyvista, numpy, scipy, matplotlib.
+Internal use.

@@ -1,0 +1,37 @@
+# The repository holds the program only. Studies, results, reports and builds
+# (MK06, MK07, runs, dist, share, ...) stay in the folder and are not versioned:
+# everything at the top level is ignored unless it is listed here.
+/*
+!/.gitignore
+!/README.md
+!/ARCHITECTURE.md
+!/build.ps1
+!/package.ps1
+!/run.cmd
+!/skycae.spec
+!/requirements-freeze.txt
+!/cfd/
+!/cfem/
+!/tools/
+!/tests/
+!/benchmarks/
+!/packaging/
+!/solver/
+
+# inside the versioned folders
+__pycache__/
+*.pyc
+solver/download/
+solver/su2_dl/
+build/
+
+# results and meshes, wherever they turn up
+*.frd
+*.dat
+*.sta
+*.cvg
+*.12d
+*.su2
+*.vtu
+*.vtp
+*.npz

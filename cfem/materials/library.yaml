@@ -1,0 +1,613 @@
+# C-FEM material library. All values SI: Pa, kg/m^3.
+# Values are typical datasheet / handbook numbers for first-pass analysis.
+# For printed materials they are printed-specimen values at room temperature;
+# verify against your own filament, printer and settings before trusting a margin.
+#
+# Fields:
+#   category        metal | plastic | fdm | sla | composite | wood
+#   E, nu, rho      Young's modulus, Poisson's ratio, density
+#   failure         ductile  -> safety factor = yield / von Mises
+#                   brittle  -> safety factor = strength / max principal stress
+#   yield           (ductile) yield strength
+#   ultimate        tensile strength
+#   strength_in_layer     strong direction strength (in print plane / along fibre / along grain)
+#   strength_cross_layer  weak direction strength (normal to layers / transverse / across grain)
+#   anisotropy      isotropic | layered | fibre
+#   notes
+
+materials:
+
+  # ---------------- metals ----------------
+  - name: "Steel S235JR"
+    category: metal
+    E: 210e9
+    nu: 0.30
+    rho: 7850
+    failure: ductile
+    yield: 235e6
+    ultimate: 360e6
+    anisotropy: isotropic
+
+  - name: "Steel S355"
+    category: metal
+    E: 210e9
+    nu: 0.30
+    rho: 7850
+    failure: ductile
+    yield: 355e6
+    ultimate: 510e6
+    anisotropy: isotropic
+
+  - name: "Stainless 1.4301 (304)"
+    category: metal
+    E: 193e9
+    nu: 0.29
+    rho: 7900
+    failure: ductile
+    yield: 210e6
+    ultimate: 520e6
+    anisotropy: isotropic
+
+  - name: "Stainless 1.4401 (316)"
+    category: metal
+    E: 193e9
+    nu: 0.29
+    rho: 8000
+    failure: ductile
+    yield: 220e6
+    ultimate: 520e6
+    anisotropy: isotropic
+
+  - name: "Steel 42CrMo4 QT"
+    category: metal
+    E: 210e9
+    nu: 0.30
+    rho: 7850
+    failure: ductile
+    yield: 750e6
+    ultimate: 1000e6
+    anisotropy: isotropic
+
+  - name: "Screw steel 8.8"
+    category: metal
+    E: 210e9
+    nu: 0.30
+    rho: 7850
+    failure: ductile
+    yield: 640e6
+    ultimate: 800e6
+    anisotropy: isotropic
+    notes: "Property class 8.8 machine screw"
+
+  - name: "Screw steel 10.9"
+    category: metal
+    E: 210e9
+    nu: 0.30
+    rho: 7850
+    failure: ductile
+    yield: 900e6
+    ultimate: 1000e6
+    anisotropy: isotropic
+
+  - name: "Wood screw, case hardened steel"
+    category: metal
+    E: 210e9
+    nu: 0.30
+    rho: 7850
+    failure: ductile
+    yield: 500e6
+    ultimate: 700e6
+    anisotropy: isotropic
+    notes: "Typical hardened wood/chipboard screw. Core only, threads not modelled."
+
+  - name: "Aluminium 6061-T6"
+    category: metal
+    E: 68.9e9
+    nu: 0.33
+    rho: 2700
+    failure: ductile
+    yield: 276e6
+    ultimate: 310e6
+    anisotropy: isotropic
+
+  - name: "Aluminium 6082-T6"
+    category: metal
+    E: 70e9
+    nu: 0.33
+    rho: 2700
+    failure: ductile
+    yield: 260e6
+    ultimate: 310e6
+    anisotropy: isotropic
+
+  - name: "Aluminium 7075-T6"
+    category: metal
+    E: 71.7e9
+    nu: 0.33
+    rho: 2810
+    failure: ductile
+    yield: 503e6
+    ultimate: 572e6
+    anisotropy: isotropic
+
+  - name: "Aluminium 5083-H111"
+    category: metal
+    E: 70e9
+    nu: 0.33
+    rho: 2660
+    failure: ductile
+    yield: 125e6
+    ultimate: 275e6
+    anisotropy: isotropic
+
+  - name: "Titanium Ti-6Al-4V"
+    category: metal
+    E: 113.8e9
+    nu: 0.342
+    rho: 4430
+    failure: ductile
+    yield: 880e6
+    ultimate: 950e6
+    anisotropy: isotropic
+
+  - name: "Brass CuZn37 (half hard)"
+    category: metal
+    E: 100e9
+    nu: 0.34
+    rho: 8440
+    failure: ductile
+    yield: 250e6
+    ultimate: 400e6
+    anisotropy: isotropic
+
+  - name: "Copper (annealed)"
+    category: metal
+    E: 117e9
+    nu: 0.34
+    rho: 8960
+    failure: ductile
+    yield: 70e6
+    ultimate: 220e6
+    anisotropy: isotropic
+
+  - name: "Magnesium AZ31B"
+    category: metal
+    E: 45e9
+    nu: 0.35
+    rho: 1770
+    failure: ductile
+    yield: 200e6
+    ultimate: 260e6
+    anisotropy: isotropic
+
+  # ---------------- engineering plastics (machined / moulded) ----------------
+  - name: "POM-C (Delrin)"
+    category: plastic
+    E: 2.8e9
+    nu: 0.35
+    rho: 1410
+    failure: ductile
+    yield: 65e6
+    ultimate: 68e6
+    anisotropy: isotropic
+
+  - name: "PMMA cast (acrylic)"
+    category: plastic
+    E: 3.2e9
+    nu: 0.37
+    rho: 1190
+    failure: brittle
+    ultimate: 70e6
+    anisotropy: isotropic
+
+  - name: "Polycarbonate (machined)"
+    category: plastic
+    E: 2.3e9
+    nu: 0.37
+    rho: 1200
+    failure: ductile
+    yield: 62e6
+    ultimate: 65e6
+    anisotropy: isotropic
+
+  - name: "PEEK (machined)"
+    category: plastic
+    E: 3.6e9
+    nu: 0.38
+    rho: 1300
+    failure: ductile
+    yield: 100e6
+    ultimate: 100e6
+    anisotropy: isotropic
+
+  - name: "PA6 (machined, dry)"
+    category: plastic
+    E: 3.0e9
+    nu: 0.39
+    rho: 1140
+    failure: ductile
+    yield: 75e6
+    ultimate: 80e6
+    anisotropy: isotropic
+
+  - name: "PTFE"
+    category: plastic
+    E: 0.5e9
+    nu: 0.46
+    rho: 2200
+    failure: ductile
+    yield: 12e6
+    ultimate: 25e6
+    anisotropy: isotropic
+
+  # ---------------- FDM printed (effective isotropic, 100 % infill unless noted) ----------------
+  - name: "FDM ABS"
+    category: fdm
+    E: 1.8e9
+    nu: 0.35
+    rho: 1040
+    failure: brittle
+    ultimate: 33e6
+    strength_in_layer: 33e6
+    strength_cross_layer: 18e6
+    anisotropy: layered
+    notes: "Typical printed ABS. Z (cross-layer) strength 50-60 % of XY."
+
+  - name: "FDM ASA"
+    category: fdm
+    E: 1.9e9
+    nu: 0.35
+    rho: 1070
+    failure: brittle
+    ultimate: 38e6
+    strength_in_layer: 38e6
+    strength_cross_layer: 20e6
+    anisotropy: layered
+
+  - name: "FDM PLA"
+    category: fdm
+    E: 2.9e9
+    nu: 0.36
+    rho: 1240
+    failure: brittle
+    ultimate: 50e6
+    strength_in_layer: 50e6
+    strength_cross_layer: 30e6
+    anisotropy: layered
+    notes: "Creeps and softens above ~55 C."
+
+  - name: "FDM PETG"
+    category: fdm
+    E: 1.8e9
+    nu: 0.40
+    rho: 1270
+    failure: brittle
+    ultimate: 45e6
+    strength_in_layer: 45e6
+    strength_cross_layer: 30e6
+    anisotropy: layered
+
+  - name: "FDM PC"
+    category: fdm
+    E: 2.0e9
+    nu: 0.37
+    rho: 1200
+    failure: brittle
+    ultimate: 55e6
+    strength_in_layer: 55e6
+    strength_cross_layer: 35e6
+    anisotropy: layered
+
+  - name: "FDM PA12 (nylon)"
+    category: fdm
+    E: 1.3e9
+    nu: 0.40
+    rho: 1010
+    failure: ductile
+    yield: 40e6
+    ultimate: 45e6
+    strength_in_layer: 45e6
+    strength_cross_layer: 30e6
+    anisotropy: layered
+    notes: "Dry values. Moisture reduces E and strength noticeably."
+
+  - name: "FDM PA-CF (carbon fibre nylon)"
+    category: fdm
+    E: 5.0e9
+    nu: 0.38
+    rho: 1200
+    failure: brittle
+    ultimate: 90e6
+    strength_in_layer: 90e6
+    strength_cross_layer: 40e6
+    anisotropy: layered
+    notes: "E ranges 4-8 GPa depending on fibre content and brand. Z strength much lower than XY."
+
+  - name: "FDM PA-GF (glass fibre nylon)"
+    category: fdm
+    E: 4.0e9
+    nu: 0.38
+    rho: 1250
+    failure: brittle
+    ultimate: 80e6
+    strength_in_layer: 80e6
+    strength_cross_layer: 40e6
+    anisotropy: layered
+
+  - name: "FDM PETG-CF"
+    category: fdm
+    E: 4.0e9
+    nu: 0.38
+    rho: 1250
+    failure: brittle
+    ultimate: 55e6
+    strength_in_layer: 55e6
+    strength_cross_layer: 30e6
+    anisotropy: layered
+
+  - name: "FDM PC-CF"
+    category: fdm
+    E: 5.0e9
+    nu: 0.37
+    rho: 1230
+    failure: brittle
+    ultimate: 70e6
+    strength_in_layer: 70e6
+    strength_cross_layer: 35e6
+    anisotropy: layered
+
+  - name: "FDM PEI (ULTEM 9085)"
+    category: fdm
+    E: 2.2e9
+    nu: 0.36
+    rho: 1270
+    failure: brittle
+    ultimate: 70e6
+    strength_in_layer: 70e6
+    strength_cross_layer: 45e6
+    anisotropy: layered
+
+  - name: "FDM TPU 95A"
+    category: fdm
+    E: 0.03e9
+    nu: 0.48
+    rho: 1210
+    failure: ductile
+    yield: 10e6
+    ultimate: 30e6
+    strength_in_layer: 30e6
+    strength_cross_layer: 20e6
+    anisotropy: layered
+    notes: "Hyperelastic in reality; linear value only valid for small strain."
+
+  # ---------------- SLA resins (post-cured, nearly isotropic) ----------------
+  - name: "SLA Standard resin (Grey)"
+    category: sla
+    E: 2.8e9
+    nu: 0.35
+    rho: 1150
+    failure: brittle
+    ultimate: 65e6
+    strength_in_layer: 65e6
+    strength_cross_layer: 58e6
+    anisotropy: layered
+    notes: "Formlabs Standard class, post-cured. Brittle (~6 % elongation)."
+
+  - name: "SLA Grey Pro"
+    category: sla
+    E: 2.6e9
+    nu: 0.35
+    rho: 1150
+    failure: brittle
+    ultimate: 61e6
+    strength_in_layer: 61e6
+    strength_cross_layer: 55e6
+    anisotropy: layered
+
+  - name: "SLA Tough 2000"
+    category: sla
+    E: 2.2e9
+    nu: 0.37
+    rho: 1150
+    failure: ductile
+    yield: 40e6
+    ultimate: 46e6
+    strength_in_layer: 46e6
+    strength_cross_layer: 41e6
+    anisotropy: layered
+
+  - name: "SLA Tough 1500"
+    category: sla
+    E: 1.5e9
+    nu: 0.38
+    rho: 1130
+    failure: ductile
+    yield: 28e6
+    ultimate: 33e6
+    strength_in_layer: 33e6
+    strength_cross_layer: 30e6
+    anisotropy: layered
+
+  - name: "SLA Durable"
+    category: sla
+    E: 1.0e9
+    nu: 0.40
+    rho: 1100
+    failure: ductile
+    yield: 20e6
+    ultimate: 28e6
+    strength_in_layer: 28e6
+    strength_cross_layer: 25e6
+    anisotropy: layered
+
+  - name: "SLA Rigid 4000"
+    category: sla
+    E: 4.1e9
+    nu: 0.33
+    rho: 1400
+    failure: brittle
+    ultimate: 69e6
+    strength_in_layer: 69e6
+    strength_cross_layer: 60e6
+    anisotropy: layered
+    notes: "Glass filled."
+
+  - name: "SLA Rigid 10K"
+    category: sla
+    E: 10e9
+    nu: 0.30
+    rho: 1700
+    failure: brittle
+    ultimate: 65e6
+    strength_in_layer: 65e6
+    strength_cross_layer: 55e6
+    anisotropy: layered
+    notes: "Highly glass filled, very brittle (~1 % elongation)."
+
+  - name: "SLA High Temp"
+    category: sla
+    E: 3.3e9
+    nu: 0.35
+    rho: 1200
+    failure: brittle
+    ultimate: 58e6
+    strength_in_layer: 58e6
+    strength_cross_layer: 50e6
+    anisotropy: layered
+
+  # ---------------- composites (effective, along fibre) ----------------
+  - name: "Carbon fibre rod, pultruded (axial)"
+    category: composite
+    E: 130e9
+    nu: 0.30
+    rho: 1550
+    failure: brittle
+    ultimate: 1500e6
+    strength_in_layer: 1500e6
+    strength_cross_layer: 50e6
+    anisotropy: fibre
+    notes: "Unidirectional. E and strength valid along the rod axis only. Transverse and shear strength are low; treat any transverse loading as a test case."
+
+  - name: "Carbon fibre tube, wound/braided (axial)"
+    category: composite
+    E: 70e9
+    nu: 0.30
+    rho: 1550
+    failure: brittle
+    ultimate: 600e6
+    strength_in_layer: 600e6
+    strength_cross_layer: 80e6
+    anisotropy: fibre
+    notes: "Typical roll-wrapped or braided tube with mixed orientation. Highly dependent on layup."
+
+  - name: "Carbon fibre plate, quasi-isotropic"
+    category: composite
+    E: 50e9
+    nu: 0.30
+    rho: 1550
+    failure: brittle
+    ultimate: 500e6
+    strength_in_layer: 500e6
+    strength_cross_layer: 50e6
+    anisotropy: layered
+    notes: "In-plane values. Through-thickness is resin dominated."
+
+  - name: "Glass fibre rod, pultruded (axial)"
+    category: composite
+    E: 40e9
+    nu: 0.30
+    rho: 2000
+    failure: brittle
+    ultimate: 1000e6
+    strength_in_layer: 1000e6
+    strength_cross_layer: 40e6
+    anisotropy: fibre
+
+  - name: "GFRP plate (G10 / FR4)"
+    category: composite
+    E: 20e9
+    nu: 0.30
+    rho: 1850
+    failure: brittle
+    ultimate: 300e6
+    strength_in_layer: 300e6
+    strength_cross_layer: 50e6
+    anisotropy: layered
+
+  # ---------------- wood ----------------
+  - name: "Birch plywood"
+    category: wood
+    E: 10e9
+    nu: 0.30
+    rho: 680
+    failure: brittle
+    ultimate: 50e6
+    strength_in_layer: 50e6
+    strength_cross_layer: 10e6
+    anisotropy: layered
+    notes: "In-plane effective values. Through-thickness is weak."
+
+  - name: "Spruce / fir (along grain)"
+    category: wood
+    E: 11e9
+    nu: 0.35
+    rho: 450
+    failure: brittle
+    ultimate: 40e6
+    strength_in_layer: 40e6
+    strength_cross_layer: 3e6
+    anisotropy: fibre
+    notes: "Along grain. Perpendicular to grain is an order of magnitude weaker."
+
+  - name: "Beech (along grain)"
+    category: wood
+    E: 14e9
+    nu: 0.35
+    rho: 720
+    failure: brittle
+    ultimate: 60e6
+    strength_in_layer: 60e6
+    strength_cross_layer: 8e6
+    anisotropy: fibre
+
+  # ---------------- modelling aids ----------------
+  - name: "Dummy carrier (stiff, massless)"
+    category: other
+    E: 70e9
+    nu: 0.30
+    rho: 1.0
+    failure: ductile
+    yield: 1e9
+    ultimate: 1e9
+    anisotropy: isotropic
+    notes: "Placeholder solid that only carries a point mass, e.g. an electronics stack replaced by a cylinder (tools/electronics_cylinder.py). Stiff as aluminium, practically no own weight, never flagged."
+  - name: "Dummy electronics block DH06 (125 g, soft)"
+    category: other
+    E: 0.1e9
+    nu: 0.30
+    rho: 506.5
+    failure: ductile
+    yield: 1e9
+    ultimate: 1e9
+    anisotropy: isotropic
+    notes: "The simplified electronics body of DH06-00133 (electronics_simple, 246.8 cm3): density chosen so the body weighs the 125 g given for the electronics. Soft (100 MPa) so it adds weight but hardly any stiffness to the tube it sits in. Never flagged."
+  - name: "Dummy confetti payload DH06 (100 g, soft)"
+    category: other
+    E: 0.05e9
+    nu: 0.30
+    rho: 395.4
+    failure: ductile
+    yield: 1e9
+    ultimate: 1e9
+    anisotropy: isotropic
+    notes: "The confetti payload of DH06-00133, modelled as the 252.9 cm3 cylinder inside DH05-70137-V7: density chosen so the body weighs the 100 g given. Soft (50 MPa) so it does not stiffen the tube where Lug300 attaches. Never flagged."
+  - name: "Dummy parachute pack DH06 (96 g, soft)"
+    category: other
+    E: 0.05e9
+    nu: 0.30
+    rho: 997.3
+    failure: ductile
+    yield: 1e9
+    ultimate: 1e9
+    anisotropy: isotropic
+    notes: "The packed parachute of DH06-00133 (DH05-70143-V1, 96.26 cm3): density chosen so the body weighs the 96 g given by the designer. Soft (50 MPa, like packed fabric) so it hands its weight to the tube without stiffening it. Never flagged."
